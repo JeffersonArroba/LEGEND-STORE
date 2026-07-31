@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Legend Store</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+
+body{
+
+    background:#000;
+    overflow-x:hidden;
+
+}
+
+
+/* ===========================
+   FONDO
+=========================== */
+
+.fondo{
+
+    position:fixed;
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:url("Recursos/logo.jpeg") no-repeat center center;
+
+    background-size:contain;
+
+    background-color:#000;
+
+    filter:blur(8px);
+
+    z-index:-2;
+
+}
+
+
+.fondo::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:0;
+
+    background:rgba(0,0,0,.75);
+
+}
+
+
+/* ===========================
+   CONTENIDO
+=========================== */
+
+.contenido{
+
+    min-height:100vh;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    text-align:center;
+
+    padding:30px 20px 80px;
+
+    position:relative;
+
+    z-index:1;
+
+}
+
+
+/* ===========================
+   ANIMACIONES
+=========================== */
+
+
+@keyframes fuego{
+
+
+    0%{
+
+        background-position:0% 0%;
+
+    }
+
+
+    100%{
+
+        background-position:0% 100%;
+
+    }
+
+
+}
+
+
+
+@keyframes brillo{
+
+
+    0%,100%{
+
+
+        filter:
+
+        drop-shadow(0 0 8px #FFD700)
+
+        drop-shadow(0 0 20px #ff9800)
+
+        drop-shadow(0 0 35px #ff4500);
+
+
+    }
+
+
+
+    50%{
+
+
+        filter:
+
+        drop-shadow(0 0 15px #fff176)
+
+        drop-shadow(0 0 30px #ff9800)
+
+        drop-shadow(0 0 50px #ff4500);
+
+
+    }
+
+
+}
+
+
+
+/* ===========================
+   TEXTO CON EFECTO FUEGO
+=========================== */
+
+
+.logo,
+.subtitulo,
+footer{
+
+
+    background:linear-gradient(
+
+        180deg,
+
+        #fff8b0,
+
+        #FFD700,
+
+        #ffb300,
+
+        #ff6f00,
+
+        #ff3d00,
+
+        #d50000
+
+    );
+
+
+    background-size:100% 300%;
+
+
+    background-clip:text;
+
+    -webkit-background-clip:text;
+
+
+    color:transparent;
+
+    -webkit-text-fill-color:transparent;
+
+
+    animation:
+
+    fuego 2s linear infinite,
+
+    brillo 2.5s ease-in-out infinite;
+
+
+}
+
+
+
+/* TITULO */
+
+
+.logo{
+
+
+    font-size:70px;
+
+    font-weight:bold;
+
+    letter-spacing:5px;
+
+    text-transform:uppercase;
+
+    margin-bottom:20px;
+
+
+}
+
+
+
+/* SUBTITULO */
+
+
+.subtitulo{
+
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    letter-spacing:2px;
+
+    text-transform:uppercase;
+
+    margin-bottom:40px;
+
+
+}
+
+/* ===========================
+   TARJETA DEL PRODUCTO
+=========================== */
+
+.catalogo{
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    gap:25px;
+
+}
+
+
+/* Caja del producto */
+
+.tarjeta{
+
+
+    width:260px;
+
+
+    background:#111;
+
+
+    border:2px solid #FFD700;
+
+
+    border-radius:15px;
+
+
+    padding:15px;
+
+
+    box-shadow:
+
+    0 0 20px rgba(255,215,0,.5);
+
+
+    transition:.4s;
+
+
+}
+
+
+
+.tarjeta:hover{
+
+
+    transform:translateY(-10px);
+
+
+    box-shadow:
+
+    0 0 20px #FFD700,
+
+    0 0 40px #ff9800;
+
+
+}
+
+
+
+/* Imagen del producto */
+
+
+.tarjeta img{
+
+
+    width:100%;
+
+
+    height:230px;
+
+
+    object-fit:cover;
+
+
+    border-radius:10px;
+
+
+    cursor:pointer;
+
+
+    transition:.3s;
+
+
+}
+
+
+
+.tarjeta img:hover{
+
+
+    transform:scale(1.05);
+
+
+}
+
+
+
+/* Nombre */
+
+
+.tarjeta h3{
+
+
+    margin-top:15px;
+
+
+    color:#FFD700;
+
+
+    font-size:22px;
+
+
+}
+
+
+
+/* Precio */
+
+
+.tarjeta p{
+
+
+    margin-top:10px;
+
+
+    color:white;
+
+
+    font-size:20px;
+
+
+    font-weight:bold;
+
+
+}
+
+
+
+/* ===========================
+   VISOR DE IMAGEN GRANDE
+=========================== */
+
+
+.visor{
+
+
+    display:none;
+
+
+    position:fixed;
+
+
+    inset:0;
+
+
+    background:rgba(0,0,0,.95);
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+    z-index:9999;
+
+
+}
+
+
+
+/* Imagen ampliada */
+
+
+.visor img{
+
+
+    max-width:90%;
+
+
+    max-height:90%;
+
+
+    border:4px solid #FFD700;
+
+
+    border-radius:15px;
+
+
+    box-shadow:
+
+    0 0 30px #FFD700;
+
+
+}
+
+
+
+/* Boton X */
+
+
+.cerrar{
+
+
+    position:absolute;
+
+
+    top:20px;
+
+
+    right:35px;
+
+
+    color:white;
+
+
+    font-size:60px;
+
+
+    font-weight:bold;
+
+
+    cursor:pointer;
+
+
+    transition:.3s;
+
+
+}
+
+
+
+.cerrar:hover{
+
+
+    color:#FFD700;
+
+
+    transform:scale(1.2);
+
+
+}
+
+
+
+/* ===========================
+   FOOTER
+=========================== */
+
+
+footer{
+
+
+    position:fixed;
+
+
+    bottom:15px;
+
+
+    width:100%;
+
+
+    text-align:center;
+
+
+    font-size:15px;
+
+
+}
+
+
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+
+@media(max-width:768px){
+
+
+
+.logo{
+
+    font-size:45px;
+
+}
+
+
+
+.subtitulo{
+
+    font-size:18px;
+
+}
+
+
+
+.tarjeta{
+
+    width:230px;
+
+}
+
+
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- Fondo -->
+
+<div class="fondo"></div>
+
+
+
+<!-- Contenido principal -->
+
+<div class="contenido">
+
+
+    <div class="logo">
+        LEGEND STORE
+    </div>
+
+
+    <div class="subtitulo">
+         Vive el estilo, Se Leyenda.
+    </div>
+
+
+
+    <!-- ===========================
+         CATÁLOGO
+    =========================== -->
+
+
+    <div class="catalogo">
+
+
+        <!-- TARJETA 1 -->
+
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img1.jpeg" 
+            alt="Producto 1"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img2.jpeg" 
+            alt="Producto 2"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+
+            
+
+
+        </div>
+       
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img3.jpeg" 
+            alt="Producto 3"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+
+          
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img4.jpeg" 
+            alt="Producto 4"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+       <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img6.jpeg" 
+            alt="Producto 5"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img6.jpeg" 
+            alt="Producto 6"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img7.jpeg" 
+            alt="Producto 7"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img8.jpeg" 
+            alt="Producto 8"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img9.jpeg" 
+            alt="Producto 9"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img10.jpeg" 
+            alt="Producto 10"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img11.jpeg" 
+            alt="Producto 11"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img12.jpeg" 
+            alt="Producto 12"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img13.jpeg" 
+            alt="Producto 13"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img14.jpeg" 
+            alt="Producto 14"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img15.jpeg" 
+            alt="Producto 15"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img16.jpeg" 
+            alt="Producto 16"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img17.jpeg" 
+            alt="Producto 17"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img18.jpeg" 
+            alt="Producto 18"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img19.jpeg" 
+            alt="Producto 19"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img20.jpeg" 
+            alt="Producto 20"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img21.jpeg" 
+            alt="Producto 21"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img22.jpeg" 
+            alt="Producto 22"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img23.jpeg" 
+            alt="Producto 23"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img24.jpeg" 
+            alt="Producto 24"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img25.jpeg" 
+            alt="Producto 25"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img26.jpeg" 
+            alt="Producto 26"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img27.jpeg" 
+            alt="Producto 27"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img28.jpeg" 
+            alt="Producto 28"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img29.jpeg" 
+            alt="Producto 29"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img30.jpeg" 
+            alt="Producto 30"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img31.jpeg" 
+            alt="Producto 31"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img32.jpeg" 
+            alt="Producto 32"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img33.jpeg" 
+            alt="Producto 33"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img34.jpeg" 
+            alt="Producto 34"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img35.jpeg" 
+            alt="Producto 35"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img36.jpeg" 
+            alt="Producto 36"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img37.jpeg" 
+            alt="Producto 37"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img38.jpeg" 
+            alt="Producto 38"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img39.jpeg" 
+            alt="Producto 39"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img40.jpeg" 
+            alt="Producto 40"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img41.jpeg" 
+            alt="Producto 41"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img42.jpeg" 
+            alt="Producto 42"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+        <div class="tarjeta">
+
+
+            <img 
+            src="Recursos/img43.jpeg" 
+            alt="Producto 43"
+            onclick="abrirImagen(this.src)"
+            >
+
+
+           <h3>
+               Próximamente
+            </h3>
+
+            
+
+
+        </div>
+</div>
+
+
+
+<!-- ===========================
+     VISOR IMAGEN GRANDE
+=========================== -->
+
+
+<div id="visor" class="visor">
+
+
+    <span 
+    class="cerrar"
+    onclick="cerrarImagen()">
+        &times;
+    </span>
+
+
+
+    <img 
+    id="imagenGrande"
+    src=""
+    alt="Imagen ampliada">
+
+
+</div>
+
+
+
+<footer>
+
+© 2026 BY LEYNOX  - Todos los derechos reservados.
+
+</footer>
+
+
+
+
+<script>
+
+
+// Abrir imagen grande
+
+function abrirImagen(src){
+
+
+    document.getElementById("imagenGrande").src = src;
+
+
+    document.getElementById("visor").style.display = "flex";
+
+
+}
+
+
+
+// Cerrar imagen grande
+
+function cerrarImagen(){
+
+
+    document.getElementById("visor").style.display = "none";
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Legend Store</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    overflow:hidden;
+    background:#000;
+}
+
+/* ===========================
+   FONDO
+=========================== */
+.fondo{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:url("Recursos/logo.jpeg") no-repeat center center;
+    background-size:contain;
+    background-color:#000;
+    filter:blur(8px);
+    z-index:-2;
+}
+
+.fondo::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.75);
+}
+
+/* ===========================
+   CONTENIDO
+=========================== */
+.contenido{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    position:relative;
+    z-index:1;
+}
+
+/* ===========================
+   ANIMACIONES
+=========================== */
+@keyframes fuego{
+
+    0%{
+        background-position:0% 0%;
+    }
+
+    100%{
+        background-position:0% 100%;
+    }
+
+}
+
+@keyframes brillo{
+
+    0%,100%{
+
+        transform:scale(1);
+
+        filter:
+        drop-shadow(0 0 8px #FFD700)
+        drop-shadow(0 0 20px #ff9800)
+        drop-shadow(0 0 35px #ff4500);
+
+    }
+
+    50%{
+
+        transform:scale(1.03);
+
+        filter:
+        drop-shadow(0 0 15px #fff176)
+        drop-shadow(0 0 30px #ff9800)
+        drop-shadow(0 0 50px #ff4500);
+
+    }
+
+}
+
+/* ===========================
+   TITULO
+=========================== */
+.logo{
+
+    font-size:70px;
+    font-weight:bold;
+    letter-spacing:5px;
+    text-transform:uppercase;
+    margin-bottom:20px;
+
+    background:linear-gradient(
+        180deg,
+        #fff8b0 0%,
+        #FFD700 20%,
+        #ffb300 40%,
+        #ff6f00 60%,
+        #ff3d00 80%,
+        #d50000 100%
+    );
+
+    background-size:100% 300%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+
+    animation:
+    fuego 2s linear infinite,
+    brillo 2.5s ease-in-out infinite;
+
+}
+
+/* ===========================
+   SUBTITULO
+=========================== */
+.subtitulo{
+
+    font-size:24px;
+    font-weight:bold;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:45px;
+
+    background:linear-gradient(
+        180deg,
+        #fff8b0 0%,
+        #FFD700 20%,
+        #ffb300 40%,
+        #ff6f00 60%,
+        #ff3d00 80%,
+        #d50000 100%
+    );
+
+    background-size:100% 300%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-clip:text;
+
+    animation:
+    fuego 2s linear infinite,
+    brillo 2.5s ease-in-out infinite;
+
+}
+
+/* ===========================
+   BOTON
+=========================== */
+.boton{
+
+    display:inline-block;
+    padding:18px 60px;
+    text-decoration:none;
+    font-size:22px;
+    font-weight:bold;
+    color:#000;
+
+    border-radius:50px;
+
+    background:linear-gradient(45deg,#FFD700,#cfa300);
+
+    transition:.4s;
+
+    box-shadow:
+    0 0 20px rgba(255,215,0,.6);
+
+}
+
+.boton:hover{
+
+    transform:scale(1.08);
+
+    box-shadow:
+    0 0 20px #FFD700,
+    0 0 40px #ff9800,
+    0 0 60px #ff4500;
+
+}
+
+/* ===========================
+   FOOTER
+=========================== */
+footer{
+
+    position:absolute;
+    bottom:20px;
+    width:100%;
+    text-align:center;
+    font-size:15px;
+
+    background:linear-gradient(
+        180deg,
+        #fff8b0 0%,
+        #FFD700 20%,
+        #ffb300 40%,
+        #ff6f00 60%,
+        #ff3d00 80%,
+        #d50000 100%
+    );
+
+    background-size:100% 300%;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+
+    animation:
+    fuego 2s linear infinite,
+    brillo 2.5s ease-in-out infinite;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media(max-width:768px){
+
+.logo{
+    font-size:45px;
+}
+
+.subtitulo{
+    font-size:18px;
+}
+
+.boton{
+    font-size:18px;
+    padding:15px 40px;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="fondo"></div>
+
+<div class="contenido">
+
+    <div class="logo">
+        LEGEND STORE
+    </div>
+
+    <div class="subtitulo">
+        Vive el estilo, Se Leyenda.
+    </div>
+
+    <a href="Catalogo.html" class="boton">
+        CATÁLOGO
+    </a>
+
+</div>
+
+<footer>
+    © 2026 BY LEYNOX  - Todos los derechos reservados.
+</footer>
+
+</body>
+</html>
